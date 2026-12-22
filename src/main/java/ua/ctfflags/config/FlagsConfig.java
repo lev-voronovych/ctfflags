@@ -1,4 +1,11 @@
-package ua.ctfflags;
+package ua.ctfflags.config;
+
+import ua.ctfflags.CtfFlags;
+import ua.ctfflags.flag.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
 
 import net.minecraftforge.fml.loading.FMLPaths;
 

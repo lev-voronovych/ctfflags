@@ -1,4 +1,11 @@
-package ua.ctfflags;
+package ua.ctfflags.flag;
+
+import ua.ctfflags.CtfFlags;
+import ua.ctfflags.config.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -29,8 +36,9 @@ public class FlagItem extends BlockItem {
         String dim = player.level().dimension().location().toString();
         if (!FlagsConfig.dimensionAllowed(dim)) return "ctfflags.error.dimension";
         FlagSavedData data = FlagSavedData.get(player.server);
-        String team = Teams.get().teamOf(player).key();
-        if (data.countOwnedBy(team) >= FlagsConfig.maxFlagsPerTeam) return "ctfflags.error.limit";
+        TeamProvider.TeamInfo team = Teams.get().teamOf(player);
+        if (team == null) return "ctfflags.error.no_team";
+        if (data.countOwnedBy(team.key()) >= FlagsConfig.maxFlagsPerTeam) return "ctfflags.error.limit";
         if (!FlagsConfig.allowOverlap) {
             GlobalPos here = GlobalPos.of(player.level().dimension(), pos);
             for (Flag f : data.flags.values()) {

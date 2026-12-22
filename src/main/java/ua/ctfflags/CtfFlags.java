@@ -1,5 +1,12 @@
 package ua.ctfflags;
 
+import ua.ctfflags.config.*;
+import ua.ctfflags.flag.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
+
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -26,7 +33,7 @@ public class CtfFlags {
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
 
     public static final RegistryObject<Block> FLAG = BLOCKS.register("flag", () -> new FlagBlock(
-            BlockBehaviour.Properties.of().strength(3.0F, 3600000.0F).sound(SoundType.WOOD)
+            BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.WOOD)
                     .noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<Item> FLAG_ITEM = ITEMS.register("flag",
             () -> new FlagItem(FLAG.get(), new Item.Properties().stacksTo(16)));
@@ -41,7 +48,7 @@ public class CtfFlags {
         bus.addListener(this::creativeTab);
         FlagsConfig.load();
         Network.register();
-        MinecraftForge.EVENT_BUS.register(ServerEvents.class);
+        MinecraftForge.EVENT_BUS.register(FlagEvents.class);
     }
 
     private void creativeTab(BuildCreativeModeTabContentsEvent event) {

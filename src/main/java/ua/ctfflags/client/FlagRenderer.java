@@ -1,5 +1,13 @@
 package ua.ctfflags.client;
 
+import ua.ctfflags.CtfFlags;
+import ua.ctfflags.config.*;
+import ua.ctfflags.flag.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -17,8 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
-import ua.ctfflags.CtfFlags;
-import ua.ctfflags.FlagBlockEntity;
 
 import java.util.ArrayList;
 import java.util.List;

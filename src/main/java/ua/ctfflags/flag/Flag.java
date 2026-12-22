@@ -1,4 +1,11 @@
-package ua.ctfflags;
+package ua.ctfflags.flag;
+
+import ua.ctfflags.CtfFlags;
+import ua.ctfflags.config.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -11,6 +18,8 @@ import net.minecraft.resources.ResourceLocation;
 public class Flag {
     public final GlobalPos pos;
     public String name = "Прапор";
+    /** Власник вибрав колір окремо від кольору команди. */
+    public boolean customColor;
     public FlagColor color = FlagColor.WHITE;
     public String owner = "";
     public int radius;
@@ -32,6 +41,7 @@ public class Flag {
         t.putString("name", name);
         t.putInt("color", color.ordinal());
         t.putString("owner", owner);
+        t.putBoolean("customColor", customColor);
         t.putInt("radius", radius);
         t.putBoolean("configured", configured);
         t.putBoolean("captured", captured);
@@ -47,6 +57,7 @@ public class Flag {
         f.name = t.getString("name");
         f.color = FlagColor.byId(t.getInt("color"));
         f.owner = t.getString("owner");
+        f.customColor = t.getBoolean("customColor");
         f.radius = t.getInt("radius");
         f.configured = t.getBoolean("configured");
         f.captured = t.getBoolean("captured");
@@ -55,4 +66,3 @@ public class Flag {
         return f;
     }
 }
-

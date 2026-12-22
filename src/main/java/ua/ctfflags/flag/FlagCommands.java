@@ -1,13 +1,18 @@
-package ua.ctfflags;
+package ua.ctfflags.flag;
+
+import ua.ctfflags.CtfFlags;
+import ua.ctfflags.config.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
@@ -42,35 +47,7 @@ public final class FlagCommands {
                             FlagsConfig.load();
                             c.getSource().sendSuccess(() -> Component.translatable("ctfflags.cmd.reloaded"), true);
                             return 1;
-                        }))
-                // Доступно всім гравцям: потрібно, щоб підтвердити союз без власного прапора.
-                .then(Commands.literal("ally")
-                        .then(ally("add", true))
-                        .then(ally("remove", false))));
-    }
-
-    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> ally(String word, boolean add) {
-        return Commands.literal(word).then(Commands.argument("name", StringArgumentType.greedyString())
-                .suggests((c, b) -> SharedSuggestionProvider.suggest(
-                        Teams.get().all(c.getSource().getServer()).stream().map(TeamProvider.TeamInfo::name), b))
-                .executes(c -> setAlly(c, add)));
-    }
-
-    private static int setAlly(CommandContext<CommandSourceStack> c, boolean add) throws CommandSyntaxException {
-        ServerPlayer player = c.getSource().getPlayerOrException();
-        String wanted = StringArgumentType.getString(c, "name");
-        String mine = Teams.get().teamOf(player).key();
-        for (TeamProvider.TeamInfo t : Teams.get().all(player.server)) {
-            if (!t.name().equalsIgnoreCase(wanted) || t.key().equals(mine)) continue;
-            FlagSavedData data = FlagSavedData.get(player.server);
-            data.declare(mine, t.key(), add);
-            String key = !add ? "ctfflags.cmd.ally_removed"
-                    : data.allied(mine, t.key()) ? "ctfflags.cmd.ally_active" : "ctfflags.cmd.ally_pending";
-            c.getSource().sendSuccess(() -> Component.translatable(key, t.name()), false);
-            return 1;
-        }
-        c.getSource().sendFailure(Component.translatable("ctfflags.cmd.no_team", wanted));
-        return 0;
+                        })));
     }
 
     private static int list(CommandContext<CommandSourceStack> c, boolean byOwner) {
@@ -106,9 +83,9 @@ public final class FlagCommands {
         Flag flag = find(c);
         if (flag == null) return 0;
         FlagSavedData data = FlagSavedData.get(c.getSource().getServer());
-        c.getSource().getLevel().removeBlock(flag.pos.pos(), false);
         data.flags.remove(flag.pos);
         data.setDirty();
+        c.getSource().getLevel().removeBlock(flag.pos.pos(), false);
         c.getSource().sendSuccess(() -> Component.translatable("ctfflags.cmd.removed", flag.name), true);
         return 1;
     }

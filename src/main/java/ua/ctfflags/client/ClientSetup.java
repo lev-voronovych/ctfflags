@@ -1,6 +1,18 @@
 package ua.ctfflags.client;
 
+import ua.ctfflags.CtfFlags;
+import ua.ctfflags.config.*;
+import ua.ctfflags.flag.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
+
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -11,14 +23,19 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import ua.ctfflags.CtfFlags;
-import ua.ctfflags.FlagBlock;
-import ua.ctfflags.FlagColor;
-import ua.ctfflags.Network;
 
 @Mod.EventBusSubscriber(modid = CtfFlags.ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
+    /** K відкриває меню команд; клавішу можна змінити в налаштуваннях. */
+    static final KeyMapping TEAM_KEY = new KeyMapping("key.ctfflags.team",
+            GLFW.GLFW_KEY_K, "key.categories.ctfflags");
+
     private ClientSetup() {}
+
+    @SubscribeEvent
+    public static void keys(RegisterKeyMappingsEvent event) {
+        event.register(TEAM_KEY);
+    }
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -37,7 +54,7 @@ public final class ClientSetup {
     }
 
     private static void drawHud(GuiGraphics g, int width) {
-        Network.Hud hud = ClientHandlers.hud;
+        FlagPackets.Hud hud = ClientHandlers.hud;
         if (!hud.visible() || Minecraft.getInstance().options.hideGui) return;
         Font font = Minecraft.getInstance().font;
         int color = 0xFF000000 | FlagColor.byId(hud.color()).rgb;
@@ -56,8 +73,17 @@ public final class ClientSetup {
     @Mod.EventBusSubscriber(modid = CtfFlags.ID, value = Dist.CLIENT)
     public static final class Game {
         @SubscribeEvent
+        public static void key(InputEvent.Key event) {
+            while (TEAM_KEY.consumeClick()) {
+                if (Minecraft.getInstance().getConnection() != null) {
+                    Network.CHANNEL.sendToServer(new TeamPackets.Action(TeamAction.REFRESH.ordinal(), ""));
+                }
+            }
+        }
+
+        @SubscribeEvent
         public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
-            ClientHandlers.hud = Network.Hud.hidden();
+            ClientHandlers.hud = FlagPackets.Hud.hidden();
         }
     }
 }

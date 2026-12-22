@@ -1,4 +1,11 @@
-package ua.ctfflags;
+package ua.ctfflags.flag;
+
+import ua.ctfflags.CtfFlags;
+import ua.ctfflags.config.*;
+import ua.ctfflags.team.*;
+import ua.ctfflags.alliance.*;
+import ua.ctfflags.network.*;
+
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.StringRepresentable;
