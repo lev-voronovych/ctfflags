@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "color=red,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=red,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=red,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=red,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    },
+    "color=blue,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=blue,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=blue,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=blue,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    },
+    "color=green,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=green,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=green,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=green,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    },
+    "color=yellow,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=yellow,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=yellow,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=yellow,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    },
+    "color=orange,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=orange,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=orange,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=orange,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    },
+    "color=purple,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=purple,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=purple,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=purple,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    },
+    "color=white,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=white,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=white,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=white,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    },
+    "color=black,facing=north": {
+      "model": "ctfflags:block/flag"
+    },
+    "color=black,facing=east": {
+      "model": "ctfflags:block/flag",
+      "y": 90
+    },
+    "color=black,facing=south": {
+      "model": "ctfflags:block/flag",
+      "y": 180
+    },
+    "color=black,facing=west": {
+      "model": "ctfflags:block/flag",
+      "y": 270
+    }
+  }
+}
