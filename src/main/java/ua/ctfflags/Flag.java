@@ -15,6 +15,8 @@ public class Flag {
     public String owner = "";
     public int radius;
     public boolean configured;
+    /** Чи прапор хоч раз захопили: лише тоді його можна зламати. */
+    public boolean captured;
     public String capturer = "";
     public float progress;
 
@@ -32,6 +34,7 @@ public class Flag {
         t.putString("owner", owner);
         t.putInt("radius", radius);
         t.putBoolean("configured", configured);
+        t.putBoolean("captured", captured);
         t.putString("capturer", capturer);
         t.putFloat("progress", progress);
         return t;
@@ -46,8 +49,10 @@ public class Flag {
         f.owner = t.getString("owner");
         f.radius = t.getInt("radius");
         f.configured = t.getBoolean("configured");
+        f.captured = t.getBoolean("captured");
         f.capturer = t.getString("capturer");
         f.progress = t.getFloat("progress");
         return f;
     }
 }
+
